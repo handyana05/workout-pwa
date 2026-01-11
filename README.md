@@ -1,36 +1,148 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Starter Package Workout App
+
+A lightweight, privacy-first workout app built with **Next.js** for short daily training.
+Designed for **fat loss, muscle, and endurance**, with an optional **Kegels finisher**.
+
+- ~20 minutes per session
+- No gym, no equipment
+- iPhone-friendly (Add to Home Screen)
+- No accounts, no cloud, no tracking
+- Beginner-safe and extendable by design
+
+---
+
+## Features
+
+### Workout
+- 20-minute full-body circuit:
+  - Push-ups
+  - Squats
+  - Plank
+  - High Knees / Fast March
+  - Burpees
+- Optional Kegels finisher
+- Guided (timed) or Manual (tap “Next”) modes
+- Adjustable rounds and rest times
+
+### Exercise Demos
+- Local animated frame sequences (no YouTube, no streaming)
+- Stored in `public/frames`
+- Optimized for mobile performance
+- Automatically pauses when workout is paused
+
+### Storage Control (User Choice)
+- None: nothing saved
+- Settings only: rounds, rest, mode
+- Last 7 sessions: small local history
+
+All data stays on the device.
+
+### iPhone Support
+- Works in Safari
+- Supports Add to Home Screen
+- Offline-friendly after first load
+
+---
+
+## Tech Stack
+- Next.js (App Router)
+- TypeScript
+- React Hooks
+- next/image (unoptimized for animation frames)
+- No backend
+- No analytics
+- No external APIs
+
+---
+
+## Project Structure
+
+public/
+  frames/
+    pushups/1.png ... 4.png
+    squats/1.png ... 4.png
+    plank/1.png ... 4.png
+    highknees/1.png ... 4.png
+    burpees/1.png ... 4.png
+    kegels/1.png ... 4.png
+
+src/
+  app/
+    page.tsx        (Main UI)
+    layout.tsx     (Metadata / viewport)
+    globals.css
+
+  components/
+    FrameSequence.tsx
+    WorkoutPlayer.tsx
+
+  lib/
+    engine/
+      workoutEngine.ts
+    storagePolicy.ts
+    workouts/
+      types.ts
+      plans.ts
+
+---
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+npm install
 
-```bash
+Run locally:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open in browser:
+http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Using on iPhone
 
-## Learn More
+1. Open the app in Safari
+2. Tap Share
+3. Choose Add to Home Screen
+4. Launch it like a native app
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Workout Logic (High Level)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Workouts are defined as data, not hard-coded UI
+- A small engine controls rounds, rest timing, guided vs manual flow, and optional finisher
+- UI only renders the current workout state
 
-## Deploy on Vercel
+This design allows:
+- Adding new exercises
+- Adding new workout plans
+- Beginner, knee-friendly, or intermediate versions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Extending the App
+
+You can easily add:
+- New exercises (frames + data entry)
+- New workout plans
+- Alternative finishers
+- Progression rules (weekly increases)
+
+No refactor required.
+
+---
+
+## Design Principles
+- Simple over clever
+- Local over cloud
+- User control over tracking
+- Beginner safety over intensity
+- Maintainable over flashy
+
+---
+
+## License
+Personal / private use.
+
+You are free to modify this project for your own training or learning.
