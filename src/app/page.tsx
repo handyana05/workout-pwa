@@ -16,6 +16,7 @@ import {
 } from "@/lib/storagePolicy";
 import { advance, currentExercise, initialState, startWorkout, type EngineConfig, type EngineState } from "@/lib/engine/workoutEngine";
 import FrameSequence from "@/components/FrameSequence";
+import Button from "@/components/Button";
 
 function fmt(sec: number) {
   sec = Math.max(0, Math.floor(sec));
@@ -155,7 +156,9 @@ export default function Page() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 10, marginTop: 10 }}>
           <label>
             Plan
-            <select value={settings.planId} onChange={(e) => setSettingsState({ ...settings, planId: e.target.value })} style={{ width: "100%" }}>
+            <select value={settings.planId} 
+              className="w-full bg-white text-black border border-gray-300 rounded px-2 py-1"
+              onChange={(e) => setSettingsState({ ...settings, planId: e.target.value })} style={{ width: "100%" }}>
               {PLANS.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
             </select>
           </label>
@@ -163,24 +166,29 @@ export default function Page() {
           <label>
             Rounds
             <input type="number" min={1} max={10} value={settings.rounds}
+              className="w-full bg-white text-black border border-gray-300 rounded px-2 py-1"
               onChange={(e) => setSettingsState({ ...settings, rounds: Number(e.target.value) })} style={{ width: "100%" }} />
           </label>
 
           <label>
             Rest between (sec)
             <input type="number" min={0} max={300} value={settings.restBetween}
+              className="w-full bg-white text-black border border-gray-300 rounded px-2 py-1"
               onChange={(e) => setSettingsState({ ...settings, restBetween: Number(e.target.value) })} style={{ width: "100%" }} />
           </label>
 
           <label>
             Rest after round (sec)
             <input type="number" min={0} max={600} value={settings.restAfterRound}
+              className="w-full bg-white text-black border border-gray-300 rounded px-2 py-1"
               onChange={(e) => setSettingsState({ ...settings, restAfterRound: Number(e.target.value) })} style={{ width: "100%" }} />
           </label>
 
           <label>
             Mode
-            <select value={settings.mode} onChange={(e) => setSettingsState({ ...settings, mode: e.target.value as Settings["mode"] })} style={{ width: "100%" }}>
+            <select value={settings.mode} 
+              className="w-full bg-white text-black border border-gray-300 rounded px-2 py-1"
+              onChange={(e) => setSettingsState({ ...settings, mode: e.target.value as Settings["mode"] })} style={{ width: "100%" }}>
               <option value="guided">Guided</option>
               <option value="manual">Manual</option>
             </select>
@@ -190,6 +198,7 @@ export default function Page() {
             <input
               type="checkbox"
               checked={settings.includeFinisher}
+              className="w-full bg-white text-black border border-gray-300 rounded px-2 py-1"
               onChange={(e) => setSettingsState({ ...settings, includeFinisher: e.target.checked })}
             />
             Add Kegels finisher
@@ -215,21 +224,38 @@ export default function Page() {
         <div style={{ fontSize: 44, fontWeight: 900, margin: "10px 0" }}>{fmt(st.remaining)}</div>
 
         {st.phase === "work" && ex?.media?.type === "frames" && (
-          <FrameSequence
-            exerciseId={ex.media.exerciseId}
-            frameCount={ex.media.frameCount ?? 4}
-            fps={ex.media.fps ?? 3}
-            playing={!paused}
-          />
+          <div style={{ display: "flex", justifyContent: "center" }}>
+            <FrameSequence exerciseId={ex.media.exerciseId} />
+          </div>
         )}
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
-          <button onClick={start} disabled={!(st.phase === "idle" || st.phase === "done")}>Start</button>
-          <button onClick={() => setPaused((p) => !p)} disabled={st.phase === "idle" || st.phase === "done"}>
+          <Button 
+            onClick={start} 
+            variant="primary"
+            disabled={!(st.phase === "idle" || st.phase === "done")}
+          >
+            Start
+          </Button>
+          <Button 
+            onClick={() => setPaused((p) => !p)}  
+            disabled={st.phase === "idle" || st.phase === "done"}
+          >
             {paused ? "Resume" : "Pause"}
-          </button>
-          <button onClick={next} disabled={st.phase === "idle" || st.phase === "done"}>Next</button>
-          <button onClick={reset} disabled={st.phase === "idle"}>Reset</button>
+          </Button>
+          <Button 
+            onClick={next} 
+            disabled={st.phase === "idle" || st.phase === "done"}
+          >
+            Next
+          </Button>
+          <Button 
+            onClick={reset} 
+            variant="danger"
+            disabled={st.phase === "idle"}
+          >
+            Reset
+          </Button>
         </div>
       </section>
 
